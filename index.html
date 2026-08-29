@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dufan - Dunia Fantasi</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5fbff;
+      color: #173b63;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 4px 15px rgba(0,80,150,0.12);
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      color: #0877c9;
+    }
+
+    .logo span {
+      color: #38a9ed;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #17466f;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #0797e5;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      padding: 70px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+
+      background:
+        radial-gradient(circle at 85% 20%, #bce9ff, transparent 28%),
+        radial-gradient(circle at 10% 80%, #dff5ff, transparent 30%),
+        linear-gradient(135deg, #ffffff, #e9f8ff);
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 18px;
+      background: #d5f1ff;
+      color: #0878c7;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      line-height: 1.05;
+      color: #124875;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #0798e5;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #50708d;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 28px;
+      background: #078dd6;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0,130,210,.25);
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      background: #056eaa;
+    }
+
+    /* HERO ILLUSTRATION */
+    .hero-visual {
+      width: 420px;
+      height: 420px;
+      border-radius: 45% 55% 50% 50%;
+      background: linear-gradient(145deg, #a8e2ff, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 180px;
+      box-shadow: 0 20px 50px rgba(0,100,180,.15);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* SECTION */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      color: #124875;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #66839b;
+    }
+
+    /* ABOUT */
+    .about {
+      background: white;
+    }
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-image {
+      flex: 1;
+      min-height: 330px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #d8f3ff, #8ed9ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 130px;
+      box-shadow: 0 15px 30px rgba(0,100,170,.12);
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h3 {
+      font-size: 30px;
+      margin-bottom: 18px;
+      color: #14507d;
+    }
+
+    .about-text p {
+      color: #5d7890;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    /* WAHANA */
+    .rides {
+      background: #eef9ff;
+    }
+
+    .ride-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .ride-card {
+      background: white;
+      border-radius: 25px;
+      padding: 28px;
+      text-align: center;
+      border: 1px solid #d9effb;
+      box-shadow: 0 8px 25px rgba(0,90,150,.08);
+      transition: .3s;
+    }
+
+    .ride-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,90,150,.15);
+    }
+
+    .ride-icon {
+      font-size: 70px;
+      margin-bottom: 15px;
+    }
+
+    .ride-card h3 {
+      color: #12507e;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .ride-card p {
+      color: #6b8498;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 7px 15px;
+      border-radius: 20px;
+      background: #d9f3ff;
+      color: #087fc7;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* PROMO */
+    .promo {
+      background: white;
+    }
+
+    .promo-box {
+      background: linear-gradient(135deg, #058dd5, #69cdf8);
+      color: white;
+      border-radius: 30px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,120,200,.2);
+    }
+
+    .promo-box h2 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .promo-box p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .promo-btn {
+      display: inline-block;
+      background: white;
+      color: #087bc1;
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .promo-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* FACILITY */
+    .facility {
+      background: #eef9ff;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .facility-card {
+      background: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 22px;
+      box-shadow: 0 7px 20px rgba(0,80,140,.08);
+    }
+
+    .facility-card div {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .facility-card h3 {
+      color: #17527e;
+      margin-bottom: 8px;
+    }
+
+    .facility-card p {
+      color: #71899c;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: white;
+    }
+
+    .contact-box {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      padding: 45px;
+      border-radius: 30px;
+      background: #e2f6ff;
+    }
+
+    .contact-box h2 {
+      font-size: 34px;
+      color: #12507d;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: #638098;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .contact-item {
+      background: white;
+      padding: 12px 18px;
+      border-radius: 20px;
+      color: #3d6888;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #10486f;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    footer strong {
+      color: #8edcff;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero-visual {
+        width: 300px;
+        height: 300px;
+        font-size: 130px;
+      }
+
+      .about-container {
+        flex-direction: column;
+      }
+
+      .ride-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .facility-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+
+      nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .ride-grid,
+      .facility-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+
+      .promo-box {
+        padding: 35px 20px;
+      }
+
+      .promo-box h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">
+      DU<span>FAN</span> 🎡
+    </div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#wahana">Wahana</a></li>
+      <li><a href="#promo">Promo</a></li>
+      <li><a href="#fasilitas">Fasilitas</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+
+      <span class="badge">
+        🎢 Dunia Fantasi • Jakarta
+      </span>
+
+      <h1>
+        Saatnya<br>
+        <span>Seru-Seruan!</span> 🎡
+      </h1>
+
+      <p>
+        Selamat datang di Dunia Fantasi! Nikmati berbagai
+        wahana seru, tantangan menegangkan, dan pengalaman
+        tak terlupakan bersama keluarga dan teman.
+      </p>
+
+      <a href="#wahana" class="btn">
+        Jelajahi Wahana 🚀
+      </a>
+
+    </div>
+
+    <div class="hero-visual">
+      🎡
+    </div>
+
+  </section>
+
+
+  <!-- TENTANG -->
+  <section class="about" id="tentang">
+
+    <div class="section-title">
+      <h2>Tentang Dufan</h2>
+      <p>Tempat petualangan dimulai! ✨</p>
+    </div>
+
+    <div class="about-container">
+
+      <div class="about-image">
+        🎢
+      </div>
+
+      <div class="about-text">
+
+        <h3>Wujudkan Petualangan Impianmu!</h3>
+
+        <p>
+          Dunia Fantasi atau Dufan merupakan taman rekreasi
+          dengan berbagai wahana dan hiburan yang dirancang
+          untuk menghadirkan keseruan bagi pengunjung.
+        </p>
+
+        <p>
+          Mulai dari wahana yang memacu adrenalin hingga
+          permainan santai untuk keluarga, Dufan menawarkan
+          pengalaman yang cocok untuk berbagai usia.
+        </p>
+
+        <p>
+          Ajak sahabat, keluarga, atau orang tersayang dan
+          ciptakan cerita seru yang tidak terlupakan! 💙
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WAHANA -->
+  <section class="rides" id="wahana">
+
+    <div class="section-title">
+      <h2>Wahana Favorit 🎢</h2>
+      <p>Pilih petualanganmu dan rasakan keseruannya!</p>
+    </div>
+
+    <div class="ride-grid">
+
+      <div class="ride-card">
+        <div class="ride-icon">🎢</div>
+        <h3>Halilintar</h3>
+        <p>
+          Rasakan sensasi kecepatan dan tikungan
+          yang bikin jantung berdebar!
+        </p>
+        <span class="tag">Adrenalin</span>
+      </div>
+
+      <div class="ride-card">
+        <div class="ride-icon">🎡</div>
+        <h3>Bianglala</h3>
+        <p>
+          Nikmati pemandangan dari ketinggian
+          dengan suasana yang santai.
+        </p>
+        <span class="tag">Santai</span>
+      </div>
+
+      <div class="ride-card">
+        <div class="ride-icon">🚀</div>
+        <h3>Hysteria</h3>
+        <p>
+          Meluncur ke atas dengan kecepatan tinggi
+          dan rasakan sensasi jatuh bebas!
+        </p>
+        <span class="tag">Extreme</span>
+      </div>
+
+      <div class="ride-card">
+        <div class="ride-icon">🛶</div>
+        <h3>Arung Jeram</h3>
+        <p>
+          Bersiap menghadapi arus air dan
+          petualangan seru bersama teman.
+        </p>
+        <span class="tag">Adventure</span>
+      </div>
+
+      <div class="ride-card">
+        <div class="ride-icon">👻</div>
+        <h3>Rumah Hantu</h3>
+        <p>
+          Berani masuk? Temukan kejutan
+          menyeramkan di setiap sudut!
+        </p>
+        <span class="tag">Misteri</span>
+      </div>
+
+      <div class="ride-card">
+        <div class="ride-icon">🏎️</div>
+        <h3>Baku Toki</h3>
+        <p>
+          Adu kecepatan dan tabrak-tabrakan
+          seru bersama teman.
+        </p>
+        <span class="tag">Fun</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROMO -->
+  <section class="promo" id="promo">
+
+    <div class="promo-box">
+
+      <h2>🎉 Waktunya Liburan!</h2>
+
+      <p>
+        Ajak keluarga dan temanmu untuk menikmati
+        keseruan berbagai wahana di Dunia Fantasi.
+        Jangan sampai ketinggalan momen serunya!
+      </p>
+
+      <a href="#kontak" class="promo-btn">
+        Info Selengkapnya →
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FASILITAS -->
+  <section class="facility" id="fasilitas">
+
+    <div class="section-title">
+      <h2>Fasilitas Dufan 💙</h2>
+      <p>Liburan nyaman, aman, dan menyenangkan.</p>
+    </div>
+
+    <div class="facility-grid">
+
+      <div class="facility-card">
+        <div>🍔</div>
+        <h3>Food Court</h3>
+        <p>
+          Berbagai pilihan makanan dan minuman
+          untuk mengisi energi.
+        </p>
+      </div>
+
+      <div class="facility-card">
+        <div>🚻</div>
+        <h3>Toilet</h3>
+        <p>
+          Fasilitas toilet tersedia di berbagai
+          area taman.
+        </p>
+      </div>
+
+      <div class="facility-card">
+        <div>🅿️</div>
+        <h3>Parkir</h3>
+        <p>
+          Area parkir untuk membantu perjalanan
+          liburanmu lebih nyaman.
+        </p>
+      </div>
+
+      <div class="facility-card">
+        <div>🏥</div>
+        <h3>P3K</h3>
+        <p>
+          Fasilitas pertolongan pertama untuk
+          membantu menjaga keamanan pengunjung.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- KONTAK -->
+  <section class="contact" id="kontak">
+
+    <div class="contact-box">
+
+      <h2>Siap Bertualang? 🎢</h2>
+
+      <p>
+        Rencanakan liburan seru bersama keluarga dan teman.
+        Temukan berbagai keseruan dan buat momen tak terlupakan
+        di Dunia Fantasi!
+      </p>
+
+      <div class="contact-info">
+
+        <div class="contact-item">
+          📍 Jakarta, Indonesia
+        </div>
+
+        <div class="contact-item">
+          🎟️ Info Tiket
+        </div>
+
+        <div class="contact-item">
+          📞 Customer Service
+        </div>
+
+      </div>
+
+      <a href="#home" class="btn">
+        Kembali ke Atas ↑
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      © 2026 <strong>Dufan</strong> —
+      Dunia Fantasi. Have Fun! 💙
+    </p>
+
+  </footer>
+
+</body>
+</html>
